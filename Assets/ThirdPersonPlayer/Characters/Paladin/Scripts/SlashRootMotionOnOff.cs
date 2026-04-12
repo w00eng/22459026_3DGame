@@ -8,6 +8,7 @@ public class SlashRootMotionOnOff : StateMachineBehaviour
     {
         animator.GetComponent<PaladinActionController>().canInput = false;
         animator.GetComponent<PaladinActionController>().GetComponent<PlayerInput>().enabled = false;
+        animator.GetComponent<PaladinActionController>().SlashEffectOn();
         animator.applyRootMotion = true;
     }
 
@@ -22,6 +23,7 @@ public class SlashRootMotionOnOff : StateMachineBehaviour
     {
         animator.GetComponent<PaladinActionController>().canInput = true;
         animator.GetComponent<PaladinActionController>().GetComponent<PlayerInput>().enabled = true;
+        animator.GetComponent<PaladinActionController>().SlashEffectOff();
         animator.applyRootMotion = false;
     }
 
