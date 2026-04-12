@@ -4,6 +4,7 @@ using UnityEngine.InputSystem;
 public class PaladinActionController : MonoBehaviour
 {
     InputAction slashAction;
+    InputAction comboAction;
     Animator anim;
     public bool canInput = true;
 
@@ -11,6 +12,7 @@ public class PaladinActionController : MonoBehaviour
     void Start()
     {
         slashAction = GetComponent<PlayerInput>().actions["Slash"];
+        comboAction = GetComponent<PlayerInput>().actions["Combo"];
         anim = GetComponent<Animator>();
     }
 
@@ -20,6 +22,10 @@ public class PaladinActionController : MonoBehaviour
         if (slashAction.triggered && canInput)
         {
             anim.SetTrigger("Slash");
+        }
+        else if (comboAction.triggered && canInput)
+        {
+            anim.SetTrigger("Combo");
         }
     }
 }

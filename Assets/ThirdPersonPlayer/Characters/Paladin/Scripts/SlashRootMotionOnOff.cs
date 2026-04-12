@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 public class SlashRootMotionOnOff : StateMachineBehaviour
 {
@@ -6,6 +7,7 @@ public class SlashRootMotionOnOff : StateMachineBehaviour
     override public void OnStateEnter(Animator animator, AnimatorStateInfo stateInfo, int layerIndex)
     {
         animator.GetComponent<PaladinActionController>().canInput = false;
+        animator.GetComponent<PaladinActionController>().GetComponent<PlayerInput>().enabled = false;
         animator.applyRootMotion = true;
     }
 
@@ -19,6 +21,7 @@ public class SlashRootMotionOnOff : StateMachineBehaviour
     override public void OnStateExit(Animator animator, AnimatorStateInfo stateInfo, int layerIndex)
     {
         animator.GetComponent<PaladinActionController>().canInput = true;
+        animator.GetComponent<PaladinActionController>().GetComponent<PlayerInput>().enabled = true;
         animator.applyRootMotion = false;
     }
 
